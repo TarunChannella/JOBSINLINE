@@ -22,8 +22,8 @@ db = client['jobsinline']
 users_collection = db['users']
 job_roles_collection = db['job_roles_data'] # This collection is populated by the migration script
 
-# Google Generative AI API setup - Using your provided API key
-GOOGLE_API_KEY = "REDACTED_GOOGLE_API_KEY"  # Using your API key
+# Google Generative AI API setup - key supplied via the GOOGLE_API_KEY env var
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 GOOGLE_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + GOOGLE_API_KEY
 
 # Fallback job data for common roles when AI service is unavailable
